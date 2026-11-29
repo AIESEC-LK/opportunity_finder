@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, AtSign, BedDouble, BookOpen, CalendarDays, ExternalLink, FileText, Mail, MapPin, MessageCircle, UtensilsCrossed } from "lucide-react";
+import { ArrowLeft, AtSign, BedDouble, BookOpen, CalendarDays, ExternalLink, FileText, Mail, MapPin, MessageCircle, UtensilsCrossed, NotebookText } from "lucide-react";
 import { LogisticsPanel } from "@/components/logistics/logistics-panel";
 import { StatusPill } from "@/components/logistics/status";
 import { ContactList } from "@/components/opportunities/contact-list";
@@ -15,6 +15,7 @@ import { contactFor, findOpportunity, findProject } from "@/lib/catalog";
 import { loadDataset } from "@/lib/data/load";
 import { parseFilters, toSearchParams, upcomingRanges } from "@/lib/filters";
 import { formatRange, plural, todayISO } from "@/lib/format";
+import { fetchProjectBooklet } from "@/lib/project-booklet";
 import { getSdg } from "@/lib/sdgs";
 import type { Opportunity } from "@/types/domain";
 
@@ -72,6 +73,7 @@ export default async function OpportunityPage({ params, searchParams }: PageProp
   const budget = resource(/budget/i);
   const planning = [resource(/visa/i), resource(/country booklet/i), resource(/country content/i)].filter((r) => r !== undefined);
   const { meals, accommodation } = opportunity.provisions;
+  const projectBooklet = await fetchProjectBooklet(opportunity);
 
   return (
     <div className="pb-24 lg:pb-0">
@@ -292,6 +294,23 @@ export default async function OpportunityPage({ params, searchParams }: PageProp
                   Read the booklet
                   <span className="sr-only">(opens in a new tab)</span>
                 </a>
+              )}
+              {projectBooklet ? (
+                <a
+                  href={projectBooklet.viewUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl border border-input font-semibold text-ink hover:border-ink/30"
+                >
+                  <NotebookText className="size-4" aria-hidden />
+                  View project booklet
+                  <span className="sr-only">(opens in a new tab)</span>
+                </a>
+              ) : opportunity.hostTeam && (
+                <p className="flex items-center gap-2 rounded-xl bg-muted px-4 py-3 text-sm text-muted-foreground">
+                  <NotebookText className="size-4 shrink-0" aria-hidden />
+                  Project booklet not uploaded yet.
+                </p>
               )}
             </div>
 
