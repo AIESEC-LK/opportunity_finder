@@ -1,4 +1,4 @@
-import type { Contact, Dataset, ISODate, Opportunity, Project } from "@/types/domain";
+import type { Contact, Dataset, HostTeam, ISODate, Opportunity, Project } from "@/types/domain";
 import { SDGS, type Sdg } from "@/lib/sdgs";
 import { upcomingRanges } from "@/lib/filters";
 import { confirmedLcvp, type EntityContacts } from "@/lib/contact-directory";
@@ -29,6 +29,14 @@ export function findOpportunity(dataset: Dataset, id: string): Opportunity | und
 
 export function findProject(dataset: Dataset, slug: string): Project | undefined {
   return dataset.projects.find((p) => p.slug === slug);
+}
+
+export function findHostTeam(dataset: Dataset, slug: string): HostTeam | undefined {
+  return dataset.hostTeams.find((t) => t.slug === slug);
+}
+
+export function opportunitiesForHostTeam(dataset: Dataset, team: HostTeam): Opportunity[] {
+  return dataset.opportunities.filter((o) => o.hostTeam?.slug === team.slug);
 }
 
 export function opportunitiesForProject(dataset: Dataset, project: Project): Opportunity[] {

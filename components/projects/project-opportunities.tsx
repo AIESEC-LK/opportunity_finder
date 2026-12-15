@@ -20,12 +20,13 @@ import type { ISODate } from "@/types/domain";
 
 interface ProjectOpportunitiesProps {
   opportunities: OpportunitySummary[];
-  projectName: string;
+  scopeLabel: string;
+  secondary?: "host" | "project";
   today: ISODate;
   initialFilters: Pick<Filters, "from" | "to" | "flexible">;
 }
 
-export function ProjectOpportunities({ opportunities, projectName, today, initialFilters }: ProjectOpportunitiesProps) {
+export function ProjectOpportunities({ opportunities, scopeLabel, secondary = "host", today, initialFilters }: ProjectOpportunitiesProps) {
   const [from, setFrom] = useState<ISODate | null>(initialFilters.from);
   const [to, setTo] = useState<ISODate | null>(initialFilters.to);
   const [flexible, setFlexible] = useState(initialFilters.flexible);
@@ -125,7 +126,7 @@ export function ProjectOpportunities({ opportunities, projectName, today, initia
           <div className="hidden overflow-hidden rounded-2xl border border-border bg-card lg:block">
             <table className="w-full text-left text-sm">
               <caption className="sr-only">
-                {plural(results.length, "opportunity", "opportunities")} in the {projectName} project
+                                {plural(results.length, "opportunity", "opportunities")} in {scopeLabel}
                 {searching ? " matching your dates" : ""}
               </caption>
               <thead className="bg-muted/60 text-xs tracking-wide text-muted-foreground uppercase">
@@ -148,7 +149,9 @@ export function ProjectOpportunities({ opportunities, projectName, today, initia
                         <Link href={`/opportunities/${o.id}`} className="font-semibold text-ink hover:text-primary hover:underline">
                           {o.title}
                         </Link>
-                        <span className="block text-muted-foreground">{o.hostTeam?.name ?? "Entity not specified"}</span>
+                                                <span className="block text-muted-foreground">
+                          {secondary === "project" ? o.projectName : (o.hostTeam?.name ?? "Entity not specified")}
+                        </span>
                       </th>
                       <td className="px-4 py-3.5 text-ink">
                         {next.length ? (

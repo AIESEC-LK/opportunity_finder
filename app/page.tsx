@@ -169,7 +169,7 @@ export default async function HomePage() {
           {entities.map(({ team, count }) => (
             <li key={team.slug}>
               <Link
-                href={`/opportunities?host=${team.slug}`}
+                  href={`/entities/${team.slug}`}
                 className="group flex h-full flex-col gap-4 rounded-2xl border border-border bg-card p-3 pb-4 transition-[border-color,box-shadow] hover:border-brand/40 hover:shadow-[0_10px_30px_-18px_rgba(3,126,243,0.45)]"
               >
                 <EntityLogoPanel team={team} />

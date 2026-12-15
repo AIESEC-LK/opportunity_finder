@@ -35,9 +35,12 @@ interface ExplorerProps {
   options: FilterOptions;
   initialFilters: Filters;
   today: ISODate;
+  /** Set on an entity page: the entity's slug, so the detail page's back link returns to that entity's results. */
+  lockedHost?: string;
 }
 
-export function OpportunityExplorer({ opportunities, options, initialFilters, today }: ExplorerProps) {
+
+export function OpportunityExplorer({ opportunities, options, initialFilters, today, lockedHost }: ExplorerProps) {
   const [filters, setFilters] = useState<Filters>(initialFilters);
   const [query, setQuery] = useState(initialFilters.q);
   const [limit, setLimit] = useState(PAGE_SIZE);
@@ -61,7 +64,9 @@ export function OpportunityExplorer({ opportunities, options, initialFilters, to
   const { results, unknownDates } = useMemo(() => applyFilters(opportunities, live, today), [opportunities, live, today]);
   const counts = useMemo(() => facetCounts(opportunities, live), [opportunities, live]);
   const activeCount = countActiveFilters(live);
-  const returnTo = toSearchParams(live).toString();
+    const returnParams = toSearchParams(live);
+  if (lockedHost) returnParams.set("host", lockedHost);
+  const returnTo = returnParams.toString();
 
   const update = (patch: Partial<Filters>) => {
     setFilters((f) => ({ ...f, ...patch }));

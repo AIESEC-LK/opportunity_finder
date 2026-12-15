@@ -124,22 +124,24 @@ export function FilterPanel({ filters, options, counts, onChange }: FilterPanelP
         />
       </Section>
 
-      <Section title="Entity">
-        <LongList
-          items={options.hostTeams}
-          render={(h) => (
-            <Option
-              key={h.slug}
-              checked={filters.hosts.includes(h.slug)}
-              onChange={() => onChange({ hosts: toggle(filters.hosts, h.slug) })}
-              count={counts.hosts.get(h.slug)}
-            >
-              <EntityMark team={h} size={22} className="rounded-md" />
-              <span className="leading-snug">{h.name.replace(/^AIESEC in /, "")}</span>
-            </Option>
-          )}
-        />
-      </Section>
+            {options.hostTeams.length > 1 && (
+        <Section title="Entity">
+          <LongList
+            items={options.hostTeams}
+            render={(h) => (
+              <Option
+                key={h.slug}
+                checked={filters.hosts.includes(h.slug)}
+                onChange={() => onChange({ hosts: toggle(filters.hosts, h.slug) })}
+                count={counts.hosts.get(h.slug)}
+              >
+                <EntityMark team={h} size={22} className="rounded-md" />
+                <span className="leading-snug">{h.name.replace(/^AIESEC in /, "")}</span>
+              </Option>
+            )}
+          />
+        </Section>
+      )}
 
       {options.durations.length > 0 && (
         <Section title="Length of stay">

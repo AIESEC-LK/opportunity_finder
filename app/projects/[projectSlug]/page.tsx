@@ -88,7 +88,7 @@ export default async function ProjectPage({ params, searchParams }: PageProps<"/
       <div className="container-page py-10">
         <ProjectOpportunities
           opportunities={opportunities}
-          projectName={project.name}
+              scopeLabel={`the ${project.name} project`}
           today={today}
           initialFilters={{ from: dateFilters.from, to: dateFilters.to, flexible: dateFilters.flexible }}
         />
